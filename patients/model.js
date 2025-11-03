@@ -1,6 +1,5 @@
 import mongoose from "mongoose";
 import { randomUUID } from "crypto";
-import bcrypt from "bcryptjs";
 // /D:/hms-server/patients/model.js
 
 const Schema = mongoose.Schema;
@@ -142,23 +141,6 @@ PatientSchema.index({ "contact.email": 1 });
 
 // Export model
 // module.exports = mongoose.model("Patient", PatientSchema);
-
-PatientSchema.pre("save", function (next) {
-  const patient = this;
-  if (!patient.isModified("password")) return next();
-
-  const raw = (patient.password || "").trim();
-  if (!raw) return next(new Error("Password is required"));
-
-  bcrypt.genSalt(10, (err, salt) => {
-    if (err) return next(err);
-    bcrypt.hash(raw, salt, (err, hash) => {
-      if (err) return next(err);
-      patient.password = hash;
-      next();
-    });
-  });
-});
 
 const Patient = mongoose.model("Patient", PatientSchema);
 export default Patient;
