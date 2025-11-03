@@ -63,7 +63,7 @@ const PatientSchema = new Schema(
       index: true,
       default: () => `P-${randomUUID()}`,
     },
-    password: { type: String, required: true },
+    password: { type: String, required: true, trim: true },
 
     // Demographics
     firstName: { type: String, required: true, trim: true },
