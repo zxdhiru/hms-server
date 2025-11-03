@@ -40,4 +40,19 @@ patientRouter.get("/:id", async (req, res) => {
   }
 });
 
+patientRouter.post("/login", async (req, res) => {
+  const { email, password } = req.body;
+  try {
+    const patient = await Patient.findOne({ "contact.email": email });
+    if (!patient || patient.password !== password) {
+      return res.status(401).json({ message: "Invalid email or password" });
+    }
+
+    res.json({ message: "Login successful", patient });
+  } catch (error) {
+    console.error("Error logging in patient:", error);
+    res.status(500).json({ error: "Internal server error" });
+  }
+});
+
 export default patientRouter;
